@@ -1,4 +1,3 @@
-%md
 # Olist E-commerce Data Engineering Pipeline
 
 An end-to-end data pipeline built in Databricks on the public Olist Brazilian e-commerce dataset (about 100k orders, 2016 to 2018). Raw CSVs are profiled, cleaned, validated, and modeled into a star schema for reporting.
@@ -16,7 +15,7 @@ Pipeline order (Databricks Job `olist_pipeline`): eight silver notebooks, then `
 ## Repository Structure
 
 - `profiling/`: data profiling notebooks, one per table, plus the cross-table checks.
-- `silver/`: cleaning notebooks, one per table.
+- `silver/`: cleaning notebooks, one per table, plus the sellers history (SCD Type 2) notebook.
 - `gold/`: `gold_build`, which builds the star schema and key checks.
 - `docs/`: ER diagram (coming soon).
 
@@ -30,6 +29,18 @@ Each table was profiled before cleaning: grain, primary keys, nulls, value domai
 - **Dimensions:** `dim_customers`, `dim_sellers`, `dim_products`, `dim_geolocation`, `dim_category`, `dim_date`.
 - **Composite keys:** order_payments (order_id + payment_sequential), order_items (order_id + order_item_id), order_reviews (review_id + order_id).
 - `customer_unique_id` identifies the real person, while `customer_id` is per order.
+
+## Slowly Changing Dimensions (SCD Type 2, sellers)
+
+`silver.sellers_history` keeps every version of a seller, so questions like "where was this seller on a given date?" can be answered.
+
+- **Columns:** `effective_from`, `effective_to` (9999-12-31 means still current), and `is_current`.
+- **Initial load:** every seller starts with `effective_from` = 2018-01-01, the start of the Olist data period.
+- **Change example:** seller `3442f8959a84dea7ee197c632cb2df15` moves from SP to RJ on 2018-06-01. The SP row is closed (`effective_to` = 2018-06-01, `is_current` = false), and a new RJ row is added as current.
+- **Simulated:** the history is created for learning. Olist has one snapshot per seller, so this change is not from real source data.
+- **Limitation:** the change is applied to one seller with an overwrite, not a production MERGE. A repeat run would add another version.
+
+Customers and products use Type 1 (current value only), since their history is not needed for this analysis.
 
 ## Data Quality Findings
 
@@ -71,6 +82,7 @@ All key checks (customer, seller, product, date) return 0 orphan rows.
 - Two product categories have no English translation.
 - The pipeline rebuilds all tables each run (full refresh, overwrite), not incremental.
 - Dimensions are not SCD-versioned; they show current values only.
+- SCD Type 2 history for sellers is simulated and applied with overwrite, not MERGE.
 
 ## Credits
 
