@@ -8,7 +8,7 @@ Medallion layers, all in Unity Catalog under `ecommerce`:
 
 - **Bronze:** the nine raw CSVs in the `raw_data` volume, unchanged.
 - **Silver:** cleaned, typed, and trimmed tables in `ecommerce.silver`, with data-quality flags kept as columns.
-- **Gold:** six dimensions, one fact table, and one review dimension in `ecommerce.gold`, a star schema for reporting.
+- **Gold:** one fact table and seven dimension tables in `ecommerce.gold`, a star schema for reporting.
 
 Pipeline order (Databricks Job `olist_pipeline`): eight silver notebooks, then `gold_build`.
 
@@ -27,8 +27,7 @@ Each table was profiled before cleaning: grain, primary keys, nulls, value domai
 ## Data Model
 
 - **Fact:** `fact_order_items`, one row per item sold (price, freight, delivery days, delivery_late).
-- **Dimensions:** `dim_customers`, `dim_sellers`, `dim_products`, `dim_geolocation`, `dim_category`, `dim_date`.
-- **Review dimension:** `dim_order_reviews`, one row per order with the average review score, related to the fact on `order_id`.
+- **Dimensions (7):** `dim_customers`, `dim_sellers`, `dim_products`, `dim_geolocation`, `dim_category`, `dim_date`, and `dim_order_reviews` (one row per order with the average review score, related to the fact on `order_id`).
 - **Composite keys:** order_payments (order_id + payment_sequential), order_items (order_id + order_item_id), order_reviews (review_id + order_id).
 - `customer_unique_id` identifies the real person, while `customer_id` is per order.
 
@@ -109,5 +108,4 @@ Screenshots:
 - Dimensions are not SCD-versioned; they show current values only.
 - SCD Type 2 history for sellers is simulated and applied with overwrite, not MERGE.
 - The Power BI report connects to Databricks in DirectQuery mode, so it needs workspace access to refresh.
-- The Total Orders and Active Sellers cards are text measures, so they can't be summed or used in other calculations.
 - Seller segmentation (RFM) and year-over-year growth on the Sales page are not built, so the report doesn't show seller tiers or growth rates.
