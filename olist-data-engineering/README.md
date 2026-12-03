@@ -65,7 +65,7 @@ Customers and products use Type 1 (current value only), since their history is n
 - **Avg Order Value:** Total Sales divided by Total Orders ($137.75).
 - **Late Delivery %:** delivered items arriving after the estimated date, divided by delivered items (7.91%).
 - **Avg Delivery Days:** average days from purchase to customer delivery (12.41).
-- **Avg Review Score:** average of per-order review scores (4.09).
+- **Avg Review Score:** average of order review scores, calculated for each month and for each state. The overall figure is 4.11.
 - **Active Sellers:** distinct seller_id with at least one sold item (3,095).
 - **Total Freight:** sum of freight value ($2.25M).
 
@@ -90,7 +90,7 @@ Report file: `power_bi/Olist_Sales_Delivery_Report.pbix`. It needs Power BI Desk
 Three pages, with navigation between them and shared Year, State, and Product Category slicers:
 
 - **Sales Overview:** KPI cards, sales by product category, sales by seller state, sales vs last year, and the daily sales trend.
-- **Logistics & Delivery:** Avg Delivery Days, Late Delivery %, Avg Review Score, a state-level delivery table, and average delivery days vs review score by month.
+- **Logistics & Delivery:** Avg Delivery Days, Late Delivery %, Avg Review Score by Month (4.11 overall), a state-level delivery table with review scores by state, and average delivery days vs review score by month.
 - **Seller Performance:** Total Freight, Total Items Sold, Total Sales, Avg Review Score, a seller revenue table (sales, orders, average order value), and an order review table.
 
 Screenshots:
@@ -104,7 +104,6 @@ Screenshots:
 - Geolocation is averaged to one point per zip prefix, and the city kept is one spelling when variants exist.
 - Two product categories have no English translation, so they appear as a blank or untranslated category.
 - 2016 is a partial year (about 50K of sales), so trend conclusions use 2017 and 2018.
-- The review score line on the monthly chart is close to flat, since monthly review variation is small.
 - The pipeline rebuilds all tables each run (full refresh, overwrite), not incremental.
 - Dimensions are not SCD-versioned; they show current values only.
 - SCD Type 2 history for sellers is simulated and applied with overwrite, not MERGE.
