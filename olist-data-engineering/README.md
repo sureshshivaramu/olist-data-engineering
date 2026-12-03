@@ -66,6 +66,7 @@ Customers and products use Type 1 (current value only), since their history is n
 - **Late Delivery %:** delivered items arriving after the estimated date, divided by delivered items (7.91%).
 - **Avg Delivery Days:** average days from purchase to customer delivery (12.41).
 - **Avg Review Score:** average of order review scores, calculated for each month and for each state. The overall figure is 4.11.
+- **Seller Review Score:** average order review score for orders fulfilled by each seller.
 - **Active Sellers:** distinct seller_id with at least one sold item (3,095).
 - **Total Freight:** sum of freight value ($2.25M).
 
@@ -91,7 +92,7 @@ Three pages, with navigation between them and shared Year, State, and Product Ca
 
 - **Sales Overview:** KPI cards, sales by product category, sales by seller state, sales vs last year, and the daily sales trend.
 - **Logistics & Delivery:** Avg Delivery Days, Late Delivery %, Avg Review Score by Month (4.11 overall), a state-level delivery table with review scores by state, and average delivery days vs review score by month.
-- **Seller Performance:** Total Freight, Total Items Sold, Total Sales, Avg Review Score, a seller revenue table (sales, orders, average order value), and an order review table.
+- **Seller Performance:** Total Freight, Total Items Sold, Total Sales, Avg Review Score by Month (4.11), a seller revenue table (sales, orders, average order value, and seller review score), and an order review table.
 
 Screenshots:
 
